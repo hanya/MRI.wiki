@@ -2,10 +2,6 @@
 
 MRI can be called from any languages and Add-Ons menu entries.
 
-<!--
-* [[#Python|Python]]
--->
-
 == Run MRI from Add-Ons Menu ==
 
 MRI can be run from Add-Ons menu entry, choose Tools - Add-Ons - MRI entry, 
@@ -15,10 +11,10 @@ interface of the com.sun.star.frame.Desktop service.
 
 In this case, MRI is executed with the current document as its target and 
 it can be written in OOo Basic like the following:
-<pre>
+```
  oTarget = StarDesktop.getCurrentComponent()
  Mri oTarget
-</pre>
+```
 oTarget may be the same as the return value of the ThisComponent function.
 
 == Run MRI from Add-Ons Menu with the Current Selection ==
