@@ -1,0 +1,17 @@
+The documentation about MRI which is an object introspection tool for OpenOffice.org.
+
+* [[Overview]]
+* [[Installation|Installation]]
+* [[RunMRI|How to Run MRI]]
+* [[UI|User Interface]] / [[Keys]]
+* [[Configuration]]
+* [[Code]]
+* [[Macros]]
+
+* [[Properties]]
+* [[Methods]]
+* [[Interfaces]]
+* [[Services]]
+* [[Structs]]
+
+* [[TypeMappings|Type Mappings]]
