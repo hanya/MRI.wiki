@@ -5,13 +5,13 @@ If you using the quick starter, stop it once.
 
 If you do not have Python-UNO bridge installation, you see the following error. You need to install it.<br />
 <pre>
-"ImplementationRegistration::registerImplementation() <br />
+"ImplementationRegistration::registerImplementation() 
 - The service com.sun.star.loader.Python cannot be instantiated"
 </pre>
 
 If you get the error shown below, you have an problem in your office installation.
 <pre>
-"(com.sun.star.uno.RuntimeException){{Message = "pythonloader: couldn't find core element <br />pythonloader.Loader", 
+"(com.sun.star.uno.RuntimeException){{Message = "pythonloader: couldn't find core element pythonloader.Loader", 
 Contex = (com.sun.star.uno.XInterface) @0}}
 </pre>
 
