@@ -14,7 +14,7 @@ If you have the OpenOffice.org SDK installation, select its top most
 directory (there is docs directory inside in it). For example: 
 
  file:///C:/Program%2FFiles/OpenOffice.org%2FSDK
-
+or
  file:///opt/openoffice.org/basis3.2/sdk
 
 If you do not have it, input like the following: <nowiki>http://api.openoffice.org</nowiki>
