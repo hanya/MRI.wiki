@@ -23,7 +23,7 @@ oTarget may be the same as the return value of the ThisComponent function.
 
 == Run MRI from Add-Ons Menu with the Current Selection ==
 
-Choose Tools - Add-Ons - MRI <- selection menu entry to run MRI 
+Choose Tools - Add-Ons - MRI &lt;- selection menu entry to run MRI 
 with its target with current selected object in the current document.
 In the OOo Basic, you can write like below:
 
@@ -91,7 +91,7 @@ This is an example of how to use MRI from BeanShell macros.
  import com.sun.star.lang.XMultiComponentFactory;
  import com.sun.star.beans.XIntrospection;
  //import com.sun.star.beans.XIntrospectionAccess;
-
+ 
  XComponentContext xContext = XSCRIPTCONTEXT.getComponentContext();
  XMultiComponentFactory xMCF = xContext.getServiceManager();
  try {
