@@ -1,37 +1,37 @@
 {|
-|UNO 型||OOo Basic||Python||Java||C++||説明
+|UNO 型 ||OOo Basic ||Python ||Java ||C++ ||説明
 |-
-|void||internal type||None||void||void||空の型。メソッドの返り値および any 型でのみ使用される。
+|void ||internal type ||None ||void ||void ||空の型。メソッドの返り値および any 型でのみ使用される。
 |-
-|boolean||Boolean||bool||boolean||sal_Bool||true または false。
+|boolean ||Boolean ||bool ||boolean ||sal_Bool ||true または false。
 |-
-|byte||Integer||long||byte||sal_Int8||符号付き 8-bit 整数値型 (-128 から 127)。
+|byte ||Integer ||long ||byte ||sal_Int8 ||符号付き 8-bit 整数値型 (-128 から 127)。
 |-
-|short||Integer||long||short||sal_Int16||符号付き 16-bit 整数値型 (－32768 から 32767)。
+|short ||Integer ||long ||short ||sal_Int16 ||符号付き 16-bit 整数値型 (－32768 から 32767)。
 |-
-|unshigned short||internal type||long||short||sal_uInt16||符号なし 16-bit 整数値型 (非推奨)。
+|unshigned short ||internal type ||long ||short ||sal_uInt16 ||符号なし 16-bit 整数値型 (非推奨)。
 |-
-|long||long||long||int||sal_Int32||符号付き 32-bit 整数値型 (－2147483648 から 2147483647)。
+|long ||long ||long ||int ||sal_Int32 ||符号付き 32-bit 整数値型 (－2147483648 から 2147483647)。
 |-
-|unsigned long||internal type||long||int||sal_uInt32||符号なし 32-bit 整数値型 (非推奨)。
+|unsigned long ||internal type ||long ||int ||sal_uInt32 ||符号なし 32-bit 整数値型 (非推奨)。
 |-
-|hyper||internal type||long||long||sal_Int64||符号つき 64-bit 整数値型 (－9223372036854775808 から 9223372036854775807)。
+|hyper ||internal type||long ||long||sal_Int64 ||符号つき 64-bit 整数値型 (－9223372036854775808 から 9223372036854775807)。
 |-
-|unsined hyper||internal type||long||long||sal_uInt64||符号なし 64-bit 整数値型 (非推奨)。
+|unsined hyper ||internal type ||long ||long ||sal_uInt64 ||符号なし 64-bit 整数値型 (非推奨)。
 |-
-|float||Single||float||float||float||IEC 60559 単精度浮動小数点型。
+|float ||Single ||float ||float ||float ||IEC 60559 単精度浮動小数点型。
 |-
-|double||Double||float||double||double||IEC 60559 倍精度浮動小数点型。
+|double ||Double ||float ||double ||double ||IEC 60559 倍精度浮動小数点型。
 |-
-|char||internal type||uno.Char||char||sal_Unicode||一つのユニコード文字 (一つの UTF-16 コードユニット)。
+|char ||internal type ||uno.Char ||char ||sal_Unicode ||一つのユニコード文字 (一つの UTF-16 コードユニット)。
 |-
-|string||String||unicode||java.lang.String||rtl::OUString||ユニコード文字列 (ユニコード文字のスカラー値).
+|strin g||String ||unicode ||java.lang.String ||rtl::OUString ||ユニコード文字列 (ユニコード文字のスカラー値).
 |-
-|type||com.sun.star.<br />
-reflection.XIdlClass||uno.Type||com.sun.star.<br />
-uno.Type||com::sun::star::<br />uno::Type||すべての UNO 型を表すメタ型。
+|type ||com.sun.star.<br />
+reflection.XIdlClass ||uno.Type||com.sun.star.<br />
+uno.Type ||com::sun::star::<br />uno::Type ||すべての UNO 型を表すメタ型。
 |-
-|any||Variant||(uno.Any)||java.lang.Object||com::sun::star::<br />uno::Any||他のすべての型を入れられる型。
+|any ||Variant ||(uno.Any) ||java.lang.Object ||com::sun::star::<br />uno::Any ||他のすべての型を入れられる型。
 |}
 
 * http://wiki.services.openoffice.org/wiki/Documentation/DevGuide/ProUNO/Professional_UNO
