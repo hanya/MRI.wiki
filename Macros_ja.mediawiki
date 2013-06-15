@@ -70,18 +70,18 @@ def another_example(mri):
 ```
 
 === アクションマクロ ===
-Aciton macro allows to generate code for API calls. It is the same as normal macro except for working with Entry instances. If you work with an entry which does not have its position in the history, register it to the history by generator statement.
+アクションマクロは API 呼び出しをコードとして記録できます。Entry のインスタンスを利用して作業する点が普通のマクロとは異なります。履歴に項目がないエントリーを利用する場合、ジェネレータステートメントで履歴に登録してください。
 
-Here is an simple example.
+簡単な例を示します。
 ```
 def action_macro(mri):
     current = mri.current # current is a Writer document object
     text = current.getText()
     cursor = text.createTextCursor()
 ```
-Calling getText and createTextCursor methods are recorded automatically and return value of each methods is being entries of the history.
+getText と createTextCursor メソッドの呼び出しと、それらのメソッドの返り値が履歴に自動的に登録されます。
 
-When you work with new instance like a service instance, register it to the history.
+サービスのインスタンスなど、新しいインスタンスで作業する場合、履歴に登録してください。
 ```
 def macro_test(mri):
     current = mri.current
@@ -89,99 +89,101 @@ def macro_test(mri):
         "com.sun.star.util.URLTransformer")
     yield current, transformer
 ```
-The generator have to return tuple of a parent entry and an entry to register as history entry. The first element, a parent entry should be registered in the history.
+ジェネレータは親エントリーと履歴に登録したいエントリーのタプルを返さなければいけません。最初の要素は履歴に登録されている親エントリーでなければいけません。
 
-There are some restrictions on action macros and code generation with it. For example, a listener like custom UNO component can not be used with it.
+アクションマクロとそれを利用するコードジェネレータには様々な制限があります。例えば、リスナーのような独自の UNO コンポーネントはアクションマクロで利用できません。
 
-== MRI object ==
-All macro takes current MRI instance as first argument, which is core program of MRI. The instance of MRI does not support any user interface, the window of MRI can be accessed though ui instance variable of it.
+== MRI オブジェクト ==
+すべてのマクロは現在の MRI インスタンスを最初の引数として受け取ります。その値は、MRI のコアプログラムです。MRI インスタンスはユーザーインターフェースをサポートしていません。MRI のウィンドウは ui インスタンス変数を通じてアクセスできます。
 
-=== Instance variables ===
-MRI instance keeps something in its instance variables.
+=== インスタンス変数 ===
+MRI インスタンスはインスタンス変数に様々な値を保持しています。
 
 {|
-|Variable
-|Type
-|Description
+|変数
+|型
+|説明
 |-
 |ctx
 |pyuno
-|The component context.
+|コンポーネントコンテキスト。
 |-
 |config
 |mytools_Mri.config.Config
-| Settings
+| 設定
 |-
-|web|mytools_Mri.web.IDL
-| Class for web-browser to open web pages.
+|web
+|mytools_Mri.web.IDL
+| ウェブページを開くウェブブラウザクラス。
 |-
 |engine
 |mytools_Mri.engine.Engine
-|Introspection and reflection.
+|イントロスペクションとリフレクション。
 |-
 |history
 |mytools_Mri.node.Root
-|History hierarch.
+|履歴階層。
 |-
 |current
 |mytools_Mri.engine.Entry
-|Current entry.
+|現在のエントリー。
 |-
 |cg
 |mytools_Mri.cg.CodeGenerator
-|Manages code generators.
+|コードジェネレータの管理。
 |-
 |mode
 |bool
-|True for normal mode, otherwise macro mode.
+|ノーマルモードで True、False でマクロモード。
 |-
 |open_new
 |bool
-|If True, next target is opened in new MRI.
+|True の場合、次のターゲットは新しい MRI で開きます。
 |-
 |macros
 |mytools_Mri.macros.Macros
-|Manages macros.
+|マクロの管理。
 |-
 |ui
 |mytools_Mri.ui.MRIUi
-|UI instance.
+|UI インスタンス。
 |}
-=== Methods ===
-The following methods return Entry instance and calling them makes code entry according to the method.
+
+=== メソッド ===
+以下のメソッドは Entry のインスタンスを返し、メソッドの呼び出しに応じてコードのエントリーを生成します。
 
  get_component_context() -> Entry
 
-Returns the component context.
+コンポーネントコンテキストを返します。
 
  assign_element(k, value, append=False) -> None
 
-Assign an element to current sequence. This is called by the Entry instance of [] method.
+現在のシークエンスに要素を設定します。この関数は Entry のインスタンスの [] メソッドによって呼び出されます。
 
  create_service(name, *args, **kwds) -> Enry | pyuno
 
-Returns new instance of a service specified by its name. If nocode=True is specified, the pyuno object of the service instance is returned.
+名前で指定されたサービスのインスタンスを返します。nocode=True が指定された場合、サービスのインスタンスの pyuno オブジェクトが返されます。
 
  create_struct(name, *args, **kwds) -> Entry | pyuno
 
-Returns new instance of a struct specified by its name. If nocode=True is specified, the object of the struct instance is returned.
+名前で指定された構造体の新しいインスタンスを返します。nocode=True が指定された場合、構造体のオブジェクトが返されます。
 
  create_sequence(type_name, length, var=None) -> Entry
 
-Returns new sequence of with its content type and length.
+型名と長さを指定して作成された新しいシークエンスを返します。
 
  declare_variable(type_name, value) -> Entry
 
-Make an entry into the code generated with specific variable name.
+指定した名前で変数を生成してコードにエントリーを追加します。
 
 === ComponentContext ===
-MRI keeps css.uno.XComponentContext interface in ctx instance variable. It can be used to make new instances of UNO services.
+MRI は ctx インスタンス変数に css.uno.XComponentContext インターフェースを保持しています。新しい UNO サービスのインスタンスを作成するために使用できます。
 
-=== Current entry ===
+=== 現在のエントリー ===
 MRI keeps current target in current instance variable, which is instance of mytools_Mri.engine.Entry class.
 
-== Engine object ==
-The engine is the core object to get object information of UNO objects. It uses css.beans.Introspection, css.reflection.CoreReflection and css.reflection.TypeDescription services, implemented in mytools_Mri.engine.Engine class. And the instance of the engine can be taken from engine instance variable of MRI.
+== Engine オブジェクト ==
+エンジンは UNO オブジェクトの情報を取得するためのコアオブジェクトです。css.beans.Introspection, css.reflection.CoreReflection および css.reflection.TypeDescription サービスを使用しており、mytools_Mri.engine.Engine　クラスで実装されています。エンジンのインスタンスは MRI のエンジンインスタンス変数からアクセスできます。
 ```
 def use_engine(mri):
     """ Shows type name of the current target. """
@@ -190,9 +192,8 @@ def use_engine(mri):
     mri.ui.message(engine.get_type_name(current))
 ```
 
-== Web object ==
-
-The web object helps you to open web page in user's web browser which specified in the configuration. It is implemented in mytools_Mri.web.IDL class.
+== Web オブジェクト ==
+ウェブオブジェクトは設定でユーザーの指定したウェブブラウザで上生ページを開く手助けをしてくれます。mytools_Mri.web.IDL クラスで実装されています。
 ```
 def open_url(mri):
     """ Allows to open any URL in your web browser. """
@@ -207,61 +208,60 @@ def open_ref(mri):
     mri.web.open_idl_reference(idl, name)
 ```
 
-== MRI UI object ==
-The mytools_Mri.ui.MRIUi class manages the window of MRI.
+== MRI UI オブジェクト ==
+mytools_Mri.ui.MRIUi クラスは MRI のウィンドウを管理しています。
 
 {|
-|Variable
-|Type
-|Description
+|変数
+|型
+|説明
 |-
 |ctx
 |pyuno
-|The component context.
+|コンポーネントコンテキスト。
 |-
 |main
 |mytools_Mri.MRI
-|MRI instance.
+|MRI インスタンス。
 |-
 |desktop
 |pyuno
-|The desktop instance.
+|デスクトップインスタンス。
 |-
 |listeners
 |dict
-|Listener isntances.
+|リスナーインスタンス。
 |-
 |property_mode
 |bool
-|True for getting property value otherwise set.
+|True の場合プロパティ値を設定、それ以外で取得。
 |-
 |tree
 |mytools_Mri.ui.pages.HistoryTreeUi
-|Sub window for tree history.
+|ツリー状に履歴を表示するサブウィンドウ。
 |-
 |dlgs
 |mytools_Mri.ui.dialogs.Dialogs
-|Provides dialogs.
+|ダイアログを提供します。
 |-
 |status_eraser
 |threading.Timer
-|To delete status line.
+|ステータス表示を消去するタイマー。
 |-
 |frame
 |pyuno
-|Frame of the MRI window.
+|MRI ウィンドウのフレーム。
 |-
 |cont
 |pyuno
-|Container window of the MRI window.
+|MRI ウィンドウのコンテナウィンドウ。
 |-
 |pages
 |mytools_Mri.ui.pages.InfoUi/GridUi
-|Provides access to contents of controls.
+|コントロールの内容へのアクセスを提供。
 |}
 
-
-=== Dialogs ===
+=== ダイアログ ===
 There are some dialog in the mytools_Mri.ui.dialogs.Dialogs class which can be used though dlgs instance variable of MRIUi instance.
 
 def dialog_select(mri):
