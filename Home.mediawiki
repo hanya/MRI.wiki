@@ -1,5 +1,7 @@
 The documentation about MRI which is an object introspection tool for OpenOffice.
 
+Localized version: [[Home_ja|Japanese]]
+
 * [[Overview]]
 * [[Installation|Installation]]
 * [[RunMRI|How to Run MRI]]
