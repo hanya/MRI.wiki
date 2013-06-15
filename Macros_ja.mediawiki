@@ -1,38 +1,43 @@
-= Macros =
+= マクロ =
 
-MRI has macro function to control MRI itself. They can be written by users in Python.
+MRI には MRI 自身をコントロールするマクロ機能があります。このマクロは Python で書くことができます。
 
-The macros are allowed to access to all functions of MRI and they might be crash your office. However MRI is not for general use, it does not serious problem.
+マクロではすべての MRI の機能にアクセスできますが、オフィースがクラッシュするかもしれません。しかし、MRI は一般的なユーザーのためのものではないので、深刻な問題ではありません。
 
-MRI macro is highly depends on MRI implementation, so it is hard to write your macro without knowledge of the MRI internal structure. In this document, only important parts are described, see source code of the MRI for more detail.
+MRI のマクロは MRI の実装に深く関係しています。そのため、MRI の内部構造を知らなければマクロを書くことは難しいでしょう。このドキュメントでは、重要な部分のみ説明しています。詳細については MRI のコードを参照してください。
 
-== Macros menu entry ==
-Open MRI window, Macros menu entry is there on the main menu of the window. The entries of the menu are created dynamically.
+== マクロメニュー ==
+MRI ウィンドウを開いてください。ウィドウのメインメニューに Macros メニュー項目があります。このメニューの項目は動的に作成されます。
 
-Macros should be stored under following directory.
+マクロは以下のディレクトリに保存されている必要があります。
 
-* Extension's repository, which is come with MRI.
-* User's repository, it can be set in Tools - Configuration... entry of the main menu.
+* 拡張機能のレポジトリ、これは MRI に付属するものです。
+* ユーザーのレポジトリ、これはメインメニューの Tools - Configuration... から設定できます。
 
-For user's repository, you can choose any directory which you have access right. MRI suppose to use $(user)/Scripts/python/mri_macros directory or something else.
+ユーザーのレポジトリでは、アクセス権限を持っているどんなディレクトリでも選択できます。推奨する場所は $(user)/Scripts/python/mri_macros やその他の場所です。
 
-== Import macros ==
-If you have a file which includes MRI macros, there is an easy way to put it into your macros directory. Choose Macros - bundle.py - Import Macros entry in the main menu, selected files are copied to user's directory of MRI macros.
+== マクロのインポート ==
+MRI マクロが含まれているファイルを持っているなら、それをマクロディレクトリに配置する簡単な方法が用意されています。Macros - bundle.py - Import Macros を選択してください。選択したファイルがユーザーのマクロ用ディレクトリへコピーされます。
 
-If macro files are archived into ZIP, tar.gz or tar.bz2 archive, import function unpack it and it's contents are imported. And if README file is there in the archive, its content is shown in license dialog to confirm before importing its contents.
-== Reload macros entries ==
-The Macros menu is created dynamically but it is static after the first loading. If you have changes in your macros repository, try to reload it. Choose Macros - bundle.py - Reload Macros Menu entry. Which erase loaded entries and a flag inhibit to load.
-== File type of macros ==
-Macros have to be written in Python language and stored with ".py" file extension under user's repository. See above section about repositories.
-== Types of Macro ==
-There are two kind of macros which can be executed on MRI. First one is simple code which extends MRI itself. Another one is record-able macro, processing by macros on the entries are recorded as generated code. In this document, first type is called "Normal Macro" and second type is called "Action Macro".
-=== Normal Macro ===
-Here is an example of normal macro.
+マクロファイルが ZIP、tar.gz, tar.bz2 アーカイブに圧縮されている場合、解凍されて内容がインポートされます。また、README ファイルがアーカイブに含まれている場合、インポートされる前にその内容がライセンスダイアログに表示されます。
+
+== マクロのりロード ==
+マクロメニューは動的に作成されますが、一旦読み込まれると静的なものになります。マクロレポジトリに変更があった場合、再度読み込んでください。Macros - bundle.py - Reload Macros を選択してください。この項目は既に読み込まれた項目を削除して再度読み込みます。
+
+== マクロのファイル形式 ==
+マクロは Python で書き、ファイルの拡張子として ".py" をつけ、ユーザーのレポジトリに保存してください。レポジトリについては前出の項目を参照してください。
+
+== マクロの種類 ==
+MRI で実行できるマクロには二種類あります。一つは、MRI 自身を拡張する簡単なコードです。もうひとつは、記録可能なマクロで、項目に対して行われた操作がコードとして生成されます。このドキュメントでは、前者を「普通のマクロ」と呼び、後者を「アクションマクロ」と呼ぶことにします。
+
+=== 普通のマクロ ===
+普通のマクロの例を示します。
+
 ```
 # # hello.py example
-# Entries of __all__ are shown in Macros menu.
-# The order in the list is kept in the menu and empty items 
-# are converted into separator of menu entries.
+# __all__ の項目がマクロメニューに表示されます。
+# リスト中の順番は保持され、
+# 空の項目は区切り線になります。
 __all__ = ["hello_world", "", "another_function"]
 
 def hello_world(mri):
@@ -49,21 +54,22 @@ def another_function(mri):
 def private_function(mri):
    """ This function is not shown in the list of function. """
 ```
-Your macro file is loaded as a module by imp.load_source function. Your function should be take an argument, which is mri object. Any MRI functions are accessible though it, see following sections described about them.
+マクロのファイルは imp.load_source 関数でモジュールとして読み込まれます。関数はひとつの引数を取り、それは MRI オブジェクトです。すべての MRI の機能にここからアクセスできます。機能については以下の項目を参照してください。
 
-The doc string of the function is used for the title and the tool tip text of the entry in the menu or other place.
+関数のドキュメント文字列は、メニュー項目または他の場所でタイトルおよびツールチップテキストとして使用されます。
 
-__all__ variable is used to get list of functions exported by the file. In the above example, hello_world and another_function are shown in the sub menu entries of hello.py entry, they are separated with a separator which is specified by the entry of empty string.
+__all__ 変数はファイルからエクスポートされている関数のリストを取得するために使用されます。前出の例では、hello_world と another_function のみが hello.py 項目のサブ項目として表示され、空の文字列によって指定された区切り線で区切られます。
 
-Here is an another example working with current target but API calls are not recorded by the code generator.
+現在のターゲットを使用する例を示します。ここで呼び出したメソッドはコードジェネレータが記録しません。
 ```
 def another_example(mri):
-   target = mri.current.target # real value of the current target 
+   target = mri.current.target # 現在のターゲットの実際の値
    sheets = target.getSheets()
    sheet = sheets.getSheets()
    # To do something
 ```
-=== Action Macro ===
+
+=== アクションマクロ ===
 Aciton macro allows to generate code for API calls. It is the same as normal macro except for working with Entry instances. If you work with an entry which does not have its position in the history, register it to the history by generator statement.
 
 Here is an simple example.
