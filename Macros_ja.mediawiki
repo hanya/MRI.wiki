@@ -262,16 +262,19 @@ mytools_Mri.ui.MRIUi クラスは MRI のウィンドウを管理しています
 |}
 
 === ダイアログ ===
-There are some dialog in the mytools_Mri.ui.dialogs.Dialogs class which can be used though dlgs instance variable of MRIUi instance.
+mytools_Mri.ui.dialogs.Dialogs クラスにいくつかダイアログが定義されています。それらのダイアログは MRIUi クラスのインスタンスの dlgs インスタンス変数から利用できます。
 
+```
 def dialog_select(mri):
     items = ("Item 1", "Item 2", "Item 3", "Item 1")
     item = mri.ui.dlgs.dialog_select(items, "Title")
     mri.ui.dlgs.dialog_info("%s is selected. " % item)
+```
 
-Second argument of dialog_select method specifies title of the dialog. In the above case, two Item 1 entries, if you want to know which one is selected, pass True for third argument, it makes return value to index of the selected value. None is returned if canceled.
+dialog_select メソッドの二番目の引数はダイアログのタイトルを指定します。上記の場合、二つの Item 1 項目があり、そのどちらが選択されたかどうかを知るには、三番目の引数に True を指定してください。その場合、返り値が選択された値のインデックスになります。キャンセルされた場合、None が返ります。
 
-If you want to get text input by users, use dialog_input method to execute input dialog.
+ユーザーによるテキストの入力を取得したい場合、入力ダイアログを表示する dialog_input メソッドを使用してください。
+
 ```
 def dialog_input(mri):
     text = mri.ui.dlgs.dialog_input(
@@ -279,137 +282,137 @@ def dialog_input(mri):
           "com.sun.star.awt.")
     mri.ui.message(text)
 ```
-All arguments can be omitted.
+すべての引数は省略可能です。
 
-There is a dialog which allows to choose an entry from the history.
+履歴からエントリーを選択させるダイアログもあります。
 ```
 def history_selector(mri):
     entry = mri.ui.dlgs.history_selector("Select Entry")
     if entry:
         mri.ui.message(entry.name)
 ```
-Return value of the method is an instance of mytools_Mri.engine.Entry class.
+メソッドの返り値は mytools_Mri.engine.Entry クラスのインスタンスです。
 
-If you want to use dialog box to show something or query for user, message method is provided for this task. Which provides shortcut to css.awt.XMessageBoxFactory, see reference for more information. The definition of the method is like the following:
+ダイアログになにかを表示したい場合や、ユーザーに選択を求める場合、message メソッドが用意されています。このメソッドは css.awt.XMessageBoxFactory へのショートカットを提供します。詳細はリファレンスを参照してください。このメソッドの定義は次のようになっています。
 
  def message(self, message, title="", type="messbox", buttons=1):
 
-== Entry ==
-Entry class is used to keep current and other target to inspect by MRI. For example, the current target can be accessed through current instance variable of MRI instance. Entry class is defined in mytools_Mri.engine module and here is its inheritance structure.
+== エントリー ==
+Entry クラスは MRI がインスペクトする現在または他のターゲットを保持するためのクラスです。例えば、現在のターゲットは MRI インスタンスの current インスタンス変数からアクセスできます。Entry クラスは mytools_Mri.engine モジュールで定義されており、継承構造は以下のようになっています。
 ```
 mytools_Mri.engine.Entry < 
   (mytools_Mri.engine.EntryBase, mytools_Mri.node.Node)
 ```
-Entry class inherits two parent classes but there is not additional method defined itself. Node class provides functions to construct hierarch of history structure. EntryBase provides important methods to write macros with its instances.
+Entry クラスは二つの親クラスを継承していますが、自身では新しいメソッドを定義していません。Node クラスは履歴構造を構築する機能を提供します。EntryBase クラスはそのインスタンスを利用したマクロを書くために重要なメソッドを提供します。
 
-The following table describes instance variables of Entry class.
+次の表に Entry クラスのインスタンス変数についてまとめます。
 {|
-|Variable
-|Type
-|Description
+|変数
+|型
+|説明
 |-
 |target
 |object
-|Real value wrapped by this instance.
+|このインスタンスでラップされている実際の値。
 |-
 |inspected
 |pyuno
-|css.beans.XIntrospectionAccess interface.
+|css.beans.XIntrospectionAccess インターフェース。
 |-
 |type
 |pyuno
-|IDL type by css.reflection.CoreReflection.
+|css.reflection.CoreReflection による IDL 型。
 |-
 |mri
 |mytools_Mri.MRI
-|Reference to living MRI.
+|生きている MRI インスタンスへの参照。
 |-
 |code_entry
 |mytools_Mri.cg.CodeEntry
-|Keeps informations for code generation.
+|コード生成のための情報を保持。
 |}
 
-And there are methods provides functions described in the following table:
+次の表にある機能をもつ関数を提供しています。
 {|
-|Method
-|Description
+|メソッド
+|説明
 |-
 |get_target()
-|Use target instance variable to get its real value.
+|実際の値を取得するためにターゲットのインスタンス変数を使用してください。
 |-
 |has_interface(name)
-|Check the target exports the interface.
+|指定したインターフェースをエクスポートしているかどうかを確認します。
 |-
 |supports_service(name)
-|Check the target supports the service.
+|ターゲットが指定したサービスをサポートしているかどうかを確認します。
 |-
 |append(obj)
-|Append obj to the list, works only on an entry created by create_sequence method of MRI instance.
+|obj をリストに追加します。エントリーが MRI インスタンスの create_sequence メソッドで作成されたリストの場合のみ動作します。
 |}
 
-== Pages ==
-The pages instance variable of MRIUi keeps mytools_Mri.pages.InfoUi or GridUi instance depends on the controls shown on the MRI window, which provides access to contents of controls. Their class inheritance is little bit complicated. Here are inheritance structure of them and all classes are defined in mytools_Mri.ui.pages module.
+== ページ ==
+MRIUi の pages インスタンス変数は mytools_Mri.pages.InfoUi または GridUi インスタンスを保持しています。どちらを保持しているかどうかは、MRI ウィンドウが表示しているコントロールに依存します。これらのクラスの継承構造は少し複雑です。それらの継承構造を以下に示します。すべてのクラスは mytools_Mri.ui.pages モジュールで定義されています。
 ```
 InfoUi < (Ui, PageStatus, 
    Pages < PagesBase)
 GridUi < (Ui, PageStatus, 
    GridPages < GridPagesBase < PagesBase)
 ```
-Ui class provides access to type, implementation name, search edit and history list box controls. The following table describes important methods defined by the Ui class.
+Ui クラスは型、実装名、検索フィールド、履歴リストコントロールへのアクセスを提供します。次の表で Ui クラスで定義されている重要なメソッドについて説明します。
 {|
-|Method
-|Description
+|メソッド
+|説明
 |-
 |get_type_name()
-|Returns type name.
+|型名を返します。
 |-
 |set_type_name(name)
-|Sets type name.
+|型名を設定します。
 |-
 |get_imple_name()
-|Returns implementation name.
+|実装名を返します。
 |-
 |set_imple_name(name)
-|Sets implementation name.
+|実装名を設定します。
 |-
 |get_code()
-|Get current code text.
+|現在のコードテキストを取得します。
 |-
 |set_code(txt)
-|Sets current code text.
+|現在のコードテキストを設定します。
 |}
 
-PageStatus class manages updated status of information pages.
+PageStatus クラスは情報ページの更新状態を管理しています。
 
-PagesBase class defines group of methods should be provided by its child class, they provides access to information controls. These methods needs index as an argument. They are bound like Properties: 0, Methods: 1, Interfaces: 2, Services 3.
+PagesBase クラスは子クラスによって提供されるべき複数のメソッドを提供しています。それらのメソッドは情報コントロールへのアクセスを提供しています。Properties: 0, Methods: 1, Interfaces: 2, Services 3 となっています。
 
 {|
-|Method
-|Description
+|メソッド
+|説明
 
 |-
 |get_selected(index=None)
-|Get selected text.
+|選択されているテキストを返します。
 |-
 |get_current_line(index=None)
-|Get text of current line.
+|現在の行を返します。
 |-
 |get_first_word(index=None)
-|Get head word in the current line.
+|現在の行の最初の単語を返します。
 |-
 |activate(index)
-|Set active page index.
+|アクティブページのインデックスを指定します。
 |-
 |get_active()
-|Get active page index.
+|アクティブページのインデックスを取得します。
 |-
 |search(search_text, index=None)
-|Search inside.
+|検索します。
 |}
-Keep in mind, the content of their controls are updated at first time which is activated.
+各ページの内容はそのページが最初にアクティブになった時に更新されることに注意してください。
 
-== Controller of MRI Window ==
-MRI uses custom controller which is bound to frame of windows. It is written in Python and it allows to access an instance of MRI. All MRI windows are registerd on the desktop frame and they can be taken though css.frame.XFrame interface.
+== MRI ウィンドウのコントローラ ==
+MRI は独自のコントローラを使用しており、ウィンドウのフレームに結び付けられています。そのコントローラは Python で書かれており、他の MRI のインスタンスへのアクセスを提供しています。すべての MRI ウィンドウはデスクトップに登録されており、それらは css.frame.XFrame インターフェースからアクセスできます。
 ```
 def do_something_with(mri):
     # find MRI window from the desktop
@@ -426,36 +429,35 @@ def do_something_with(mri):
         ui = controller.ui
         mri2 = ui.main # instance of mytools_Mri.MRI
 ```
-This way can be used in any Python code working on the same Python instance of the office. The bundle.py - Diff macro uses this way to get an entry from the another MRI.
+この方法はオフィースの同じ Python インスタンス上で動作するどんな Python コードでも動作します。bundle.py - Diff マクロはこの方法を他の MRI からエントリーを取得するために使用しています。
 
+== MRI ウィンドウの構造 ==
 
-== Structure of the MRI Window ==
-
-Here is hierarch of the MRI window.
+MRI ウィンドウの階層構造を示します。
 ```
 frame: css.frame.Frame
   - Controller: mytools_Mri.ui.controller.Controller
-    - Model: always None
-  - Container Window: general window
+    - Model: いつも None
+  - Container Window: 普通のウィンドウ
   - Component Window: css.awt.UnoControlContainer
-    - splitter: does not added in the container
-    - label_status: FixedText keeps status text.
-    - edit_type: Edit shows type information.
-    - edit_in: Edit shows implementation name.
-    - list_hist: List of history.
-    - btn_back: Back button.
-    - btn_forward: Forward button.
-    - edit_search: Search edit.
-    - btn_search: Search Button.
-    - btn_tree: Open tree button.
-    - btn_index_acc: Index button.
-    - btn_name_acc: Name button.
-    - subcont: css.awt.UnoControlContainer (without tab)
+    - splitter: コントロールのコンテナに追加されていません。
+    - label_status: ステータスを表示する FixedText。
+    - edit_type: 型情報を表示するフィールド。
+    - edit_in: 実装名を表示するフィールド。
+    - list_hist: 履歴リスト。
+    - btn_back: 戻るボタン。
+    - btn_forward: 進むボタン。
+    - edit_search: 検索フィールド。
+    - btn_search: 検索ボタン。
+    - btn_tree: ツリーを開くボタン。
+    - btn_index_acc: Index ボタン。
+    - btn_name_acc: Name ボタン。
+    - subcont: css.awt.UnoControlContainer (タブなしモード)
       - info_0: 
       - info_1: 
       - info_2: 
       - info_3: 
-   - subcont: css.awt.UnoControlContainer (with tab)
+   - subcont: css.awt.UnoControlContainer (タブモード)
       - page_0
         - info_0
       - page_1
@@ -465,13 +467,13 @@ frame: css.frame.Frame
       - page_3
         - info_3
 ```
-The structure of subcont is changed depending of using tab control on the window. The pages instance variable of the MRIUi class provides access to their content simply.
-== Examples ==
+subcont の構造はウィンドウがタブコントロールを使用しているかどうかで変わります。MRIUi インスタンスの pages インスタンス変数から簡単にアクセスできます。
 
-There are examples in bundle.py placed under Macros directory of the extension package.
-=== Example 1 ===
+== 例 ==
+拡張機能パッケージの Macros ディレクトリに配置されている bundle.py ファイルに多くの例があります。
 
-Here is a piece of code to inspect child shapes of the current shape collection.
+=== 例 1 ===
+現在のシェープコレクションにあるすべての子シェープをインスペクトするコードを示します。
 ```
 def inspect_shapes(mri):
     """ Inspect Shapes
@@ -483,10 +485,10 @@ def inspect_shapes(mri):
         for i in range(shape.target.getCount()):
              child = shape.getByIndex(i)
 ```
-The supports_service method of Entry class is used to check the current target is correct type. If the target does not support css.lang.XServiceInfo interface, False is returned. If you want to warn for user about it, raise an exception or show message with mri.message method.
-=== Example 2 ===
+Entry クラスの supports_service メソッドを使用して現在のターゲットが正しい型かどうかを確認します。ターゲットが css.lang.XServiceInfo インターフェースをサポートしていない場合、False が返ります。ユーザーに警告したければ、例外を送出するか、mri.message メソッドでメッセージを表示してください。
 
-The Entry instance wraps its real value in target instance variable. If you need real value of the target, please refer it.
+=== 例 2 ===
+Entry インスタンスは target インスタンス変数に実際の値を保持しています。ターゲットの実際の値が必要なら、その値を参照してください。
 ```
 def show_property_value(mri):
     current = mri.current
