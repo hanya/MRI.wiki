@@ -66,5 +66,5 @@ Now shortcut keys are customizable. Push Shortcut Keys button on the configurati
 
 == Macros Directory ==
 
-User's macros are loaded from the directory specified and shown in Macros menu. You can use variables substituted by com.sun.star.util.PasthSubstitution service in the directory notation.
+User's macros are loaded from the directory specified and shown in Macros menu. You can use variables substituted by com.sun.star.util.PathSubstitution service in the directory notation.
 
