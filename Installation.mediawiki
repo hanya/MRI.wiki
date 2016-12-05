@@ -1,4 +1,4 @@
-Install MRI extension package using Extension Manager from Tools - Extension Manager entry of main menu bar.
+Install MRI extension package using Extension Manager from Tools - Extension Manager entry of main menu bar. You have to choose the OXT package you have downloaded on the manager window.
 
 After the installation, you have to restart your office to function well. 
 If you using the quick starter, stop it once.
