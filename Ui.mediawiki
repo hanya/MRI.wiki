@@ -1,22 +1,24 @@
-= UI =
+= MRI's UI =
 
-The MRI window has some controls and the menubar.
+MRI's User Interface (UI) window has a number of controls.
 
 == Controls ==
 
 ;MRI Window
-: You can resize the MRI window. And you can use multiple MRI windows at a time. MRI can change initial position and inilial size of MRI window, use Configuration Button for this purpose. See Configuration section in detail.
+: You can open multiple, resizeable and repositionable, MRI windows. Use the Configuration Button to change the initial position and size.
+
 ;Menubar
-: You can access to some functions from menu entries. Each entry is described in Menubar section.
-;Scope Listbox (Properties, Methods, Interfaces, Services)
-: Select an appropriate tab to choose information about the current target.
+: (See Menubar below.)
+
+;Properties, Methods, Interfaces, Services
+: Use these tabs to select information about the current target.
 
 {{Bookmark|hid/mytools.Mri:list_category|Scope list box}}
 
 {{aHelp|mytools.Mri:list_category|hidden|Information category}}
 
-;Implementation Name
-: The target's Implementation Name is located at the bottom of the window.
+;Implementation
+: The target's implementation is located at the bottom of this window.
 
 {{Bookmark|hid/mytools.Mri:edit_in|Implemenation Name Field}}
 
@@ -30,28 +32,28 @@ The MRI window has some controls and the menubar.
 {{aHelp|mytools.Mri:edit_type|hidden|Type name of the target}}
 
 ;History Listbox
-: History is updated when you call a property, or when a method returns an object. You can also manually change the target using this listbox pull down selector.
+: The History List is updated when you call a property and when a method returns an object. You can also manually change the target within the history list using the history listbox (pull down selector).
 
 {{Bookmark|hid/mytools.Mri:list_hist|History listbox}}
 
 {{aHelp|mytools.Mri:list_hist|hidden|Targets histories}}
 
 ;Go Back Button
-: Step backwards one in history.
+: Undo one history step, i.e. go backward in time.
 
 {{Bookmark|hid/mytools.Mri:btn_back|Go Back Button}}
 
 {{aHelp|mytools.Mri:btn_back|hidden|Go back to the previous target}}
 
 ;Go Forward Button
-: Step forwards one in history (assuming you stepped back before this).
+: Redo one history step, i.e. go forward in time (assuming you stepped back before this).
 
 {{Bookmark|hid/mytools.Mri:btn_forward|Go Forward Button}}
 
 {{aHelp|mytools.Mri:btn_forward|hidden|Go to the next target}}
 
 ;Search Box and Button
-: Located in lower right of window.  Enter text and click the "S" button to search for text in the current information panel.  Searching is started at the current cursor position.
+: Allows searching the currently selected information panel. In the lower right corner of the MRI window enter your search text in the box and then click the "S" button to begin your search.  Searching begins at the current cursor position in the information panel.
 
 {{Bookmark|hid/mytools.Mri:edit_search|Search field}}
 
@@ -61,115 +63,141 @@ The MRI window has some controls and the menubar.
 
 {{aHelp|mytools.Mri:btn_search|hidden|Start to search}}
 
-;Open IDL Reference Button
-: Open the IDL Reference page according to the selected scope. If you want to use this button to open IDL Reference, see Configuration section and configure the settings. If Properties or Methods scope is selected and selection begins "." in information edit, MRI ascribes a selected text connected with "com.sun.star". If Methods scope selected and not selected in information edit, IDL reference page of the interface of a method shown in carret line. A carret line text is used as IDL Reference page if Interfaces or Services scope is selected. You may not to select texts that you want to open the page of IDL Reference.
+;IDL Ref. Button
+: Opens an IDL (Interface Definition Language) Reference web page for the selected line item. If a Property or Method begins a dot ("."), MRI assumes the prefix is "com.sun.star". For setup see Tools | Configuration. 
+
+If Methods scope selected and not selected in information edit, IDL reference page of the interface of a method shown in carret line. A carret line text is used as IDL Reference page if Interfaces or Services scope is selected. You may not to select texts that you want to open the page of IDL Reference.  ?? Not sure what this is trying to say ??
 
 {{Bookmark|hid/mytools.Mri:btn_ref|Open IDL Reference Button}}
 
 {{aHelp|mytools.Mri:btn_ref|hidden|Push to open IDL Reference}}
 
-;Information Edit
-: All information about the target shown here. Double click a line of the displayed text, you can get property value if Properties scope selected or invoke method and get its return value if Methods scope selected. A font name and a character size used in this edit can be changed using Configuration button. See Configuration section.
-If this control is focused on, some shortcut keys are used. See Shortcut Keys section about them.
+;Properties, Methods, Interfaces & Services Line items
+: Information about the current target is shown here.  When you double click a non-object property you can view and possibly set it's value.  When you double click an object property MRI selects that object as it's new target.  If you double click a method you are first asked for any input parameters, and then the method is executed and it's return value is displayed. Also see Shortcut Keys section below.
+
+Font type and size can be changed with Menu | Tools | Configuration.
 
 {{Bookmark|hid/mytools.Mri:edit_info|Information Edit}}
 
 {{aHelp|mytools.Mri:edit_info|hidden|Information of the target}}
 
 ;Information Label
-: MRI shows information here.
+: MRI shows information here.  ??Where is this, and what is this??
 
 {{Bookmark|hid/mytools.Mri:label_status|Information Label}}
 
 {{aHelp|mytools.Mri:label_status|hidden|Status}}
 
 ;Code Edit
-: Code is shown on this area. The type of code can be chose from Tools - Code.
+: Context dependent sample code in the language of your choice is generated in this sub-window. See Code Edit window splitter below, and Menu | Tools | Code.
 
 {{Bookmark|hid/mytools.Mri:edit_code|Code Edit}}
 
 {{aHelp|mytools.Mri:edit_code|hidden|Shows piece of code}}
 
-;Splitter
-: Double-click on this control to show/hide code edit.
+;Code Edit window splitter
+: To show or hide the code edit sub-window either: 
+* double-right-click in the lower right corner of the MRI window, 
+* hit Ctrl-H when the cursor is on any Properties, Methods, Interfaces or Services line item, or
+* starting at the bottom of the MRI window you can use the mouse to drag the window open.
 
 {{Bookmark|hid/mytools.Mri:splitter|Splitter}}
 
 {{aHelp|mytools.Mri:splitter|hidden|Splitter for code edit}}
 
 ;index button
-: This button provides shortcut to call getByIndex method if the current target supports com.sun.star.container.XIndexAccess interface.
+: This button provides a shortcut to call the getByIndex method, but only if the current target supports the com.sun.star.container.XIndexAccess interface.
 
 {{Bookmark|hid/mytools.Mri:btn_index|Index Button}}
 
 {{aHelp|mytools.Mri:btn_index|hidden|Shortcut to getByIndex method.}}
 
 ;name button
-: This button allows you to call getByName method directory if com.sun.star.container.XNameAccess interface is supported by the target.
+: This button provides a shortcut to call the getByName method, but only if the current target supports the com.sun.star.container.XNameAccess interface.
 
 {{Bookmark|hid/mytools.Mri:btn_name|Name Button}}
 
 {{aHelp|mytools.Mri:btn_name|hidden|Shortcut to getByName method.}}
 
-== Menubar ==
+== Menu ==
 
-Descriptions of the menubar of the MRI window.
-
-=== File Menu ===
+=== File ===
 ==== New ====
 Creates a new document and its model object is opened as a target for MRI.
 ==== Output ====
-Makes a document about information of current target.
+Writes the current target's information out into a Calc (spreadsheet) or HTML document.
 ==== Rename ====
-Changes title name of the current MRI window.
+Edits this MRI window's title bar.
 ==== Diff ====
-Compare two object about property values.
+Compare two object about property values.  ??This is missing from my menu??
 
-=== Tools Menu ===
-States of these checkable options in Tools menu are stored in the settings (see [[Configuration]] section).
+=== Tools ===
+The state of these options are saved. (See [[Configuration]].)
 ==== Sort A-z ====
-When this menu checked, information lines are sorted by A-Z, a-z order.
+When Sort A-z is checked, line items are sorted by A-Z, a-z order.
 ==== Abbreviated ====
-If this menu checked, "com.sun.star." is replaced with "." (comma). For example, "com.sun.star.lang.XComponent" is shown like ".lang.XComponent". 
+When Abbreviated is checked, "com.sun.star." is replaced with "." (dot). For example, "com.sun.star.lang.XComponent" is shown as ".lang.XComponent". 
 ==== Show Labels ====
-If checked this menu entry, labels are displayed in the infromation edit.
+When Show Labels is checked, column titles are displayed for line items.
+
 ==== Code ====
-Code generation menu. See [[Code]].
+Code generation options.  See [[Code]] for details.
+
 ==== Configuration... ====
-If you want to set your IDL Reference directory and your browser path, choose this entry. Configuration dialog opens when this menu is selected. And you can set initial position and size of MRI window. Configuration of MRI is described in Configuration section.
+Opens the Configuration dialog (see [[Configuration]]) to set
+* The URL pointing to the appropriate IDL (Interface Description Language) Reference manual (used by the IDL Ref. button)
+* Your preferred local browser's name and/or path
+* Your preferred displayed font name and size
+* The initial position and size of your MRI windows
+* Whether the state of "Tools" options should be saved (persistence)
+* Grid layout mode, to use a grid layout rather than text styled columns
+* Tab enabled mode, to use tab styled selectors for Properites, Methods, Interfaces, and Services (or if disabled a selection box)
+* Shortcut keys
+* Macros directory path
 
-=== Targets Menu ===
-The Desktop, ServiceManager, new service and new structs are accessed directly as a target from this menu entries. And all frames attached to Desktop are accessed too.
+=== Targets ===
+Shortcuts to quickly open services to: Desktop & ServiceManager, and also any user specified new Service, Structure, and/or Configuration.  ??And all frames attached to Desktop are accessed too.??
 ==== Desktop ====
-If you select Desktop entry, new instance of com.sun.star.frame.Desktop service is created as a target.
+Create a new instance of the com.sun.star.frame.Desktop service, and set it as the current MRI target.
 ==== ServiceManager ====
-If ServiceManager entry is selected, com.sun.star.lang.XMultiComponentFactory interface is taken as a taraget from default context.
+Set the com.sun.star.lang.XMultiComponentFactory interface as the current target.
 ==== Services ====
-If you select this entry, dialog box having the edit control is open and input a service name that you want to instantiate as a target.
+Input a service name to instantiate as a target (starting with com.sun.star.).
 ==== Structs ====
-You can create new struct as a target like the service.
+Input a structure name instantiate as a target (starting with com.sun.star.).
+==== Configuration ====
+Input a hierarchical name of a configuration node, e.g. /org.openoffice.
+
 ==== Frames ====
-General application frames are attached using append method of com.sun.star.frame.XFrames interface accessed through getFrames method of com.sun.star.frame.XFramesSupplier interface supported by com.sun.star.frame.Desktop service. We can access to frames contained into its frames container through the Desktop. And we have no way to access to frames are not appended to its container. Child frames are accessed through its parent frames container. So, MRI can access frames attached to the Desktop.
-When you select a frame from menu entries, MRI tries to get it as a target. If the frame that you selected is not exist, MRI fails to get it. These entries are updeated automatically when you select the Targets menu.
-If you select a name from this list, MRI gets frame object having it from Desktop. After you select a frame object, the target is com.sun.star.frame.XFrame interface. If you want to see its model object, choose Controller property and next Model property of its controller (or use getController method and getModel method). See about how to get values of the target, Properties subsection.
+These entries are updated automatically when you select the Targets menu.
 
-=== Mode Menu ===
-This menu depends on only the property scope is selected. These Get and Set entries are radio type items.
-==== Get ====
-If Get mode selected, property values are got from the target and MRI shows them.
-==== Set ====
-Properties having numerical, string or boolean type value can be set their value.
+When you select a frame from these menu entries, if it exists MRI sets it as a target. 
+
+If you select a name from this list, MRI gets the frame object from the Desktop. 
+
+General application frames are listed, (using the append method of the com.sun.star.frame.XFrames interface, 
+accessed through the getFrames method of the com.sun.star.frame.XFramesSupplier interface, and supported by the com.sun.star.frame.Desktop service.)
+
+A child's frame is accessed through its parent's frame container. MRI can access frames attached to the Desktop frames container, but it can't access frames not appended to it. 
+
+After you select a frame object, the target is com.sun.star.frame.XFrame interface. 
+
+If you want to see its model object, choose Controller property and next Model property of its controller (or use getController method and getModel method). 
+
+See about how to get values of the target, Properties subsection. ??
+
+=== Mode ===
+Sets mode for properties. In "Get" mode, property values are returned from the target and displayed normally.  In "Set" mode you can set any boolean, numerical, or string property values.
+
+=== Macros ===
+Shows any MRI macros.
+
 === Window ===
-Window changer like a normal Window menu of the general OpenOffice.org document window.
+A Window selector, similar to the Window selector in OpenOffice.org document windows.
 
-=== Macros Menu ===
-This menu shows macro entries.
-
-=== Help Menu ===
-Help about MRI.
+=== Help ===
 ==== MRI Help ====
-Open this help file.
+Open this help file.  Tip: install "LibreOffice Help for Offline Use".
 ==== What's This? ====
-Show extended tool tip of the control.
-==== About MRI ====
-About MRI and its version information.
+Show extended tool tip of the pointed to control.
+
