@@ -7,20 +7,25 @@ An example of methods information is shown like a list below.
 |Name
 |Arguments
 |Return Type
+|DeclaringClass
 |Exceptions
 |-
 |getName
 |() 
 |string
 | 
+|
 |-
 |supportsService
 |( [in] string ServiceName )
 |boolean
 |
+|
 |}
 
-getName can be called with no arguments and returns string type value. And supportsService method needs a string type argument and its type of returned value is boolean.
+getName can be called with no arguments and returns string type value. 
+
+supportsService needs a string type argument and its type of returned value is boolean.
 
 You can invoke a method by double clicking the line that it is indicated. But some methods need one or more arguments and it is difficult to pass arguments from MRI to methods. Therefore many methods can not be called, which needs non string, numerical, boolean or enum arguments. 
 
