@@ -105,7 +105,7 @@ When Menu "Mode" is "Get", if you double click a property you see it's value dis
 
 == Setting a Property Value ==
 
-When Menu "Mode" is "Set", you can set a property value having either a numerical, string, enum or boolean type.
+When Menu "Mode" is "Set", you can set a numerical, string, enum or boolean type properties' value.
 
 When you double click a writable property and one that is either numerical, string, enum or boolean, then the property setting dialog box appears.  You can then enter a new property value which is converted to an appropriate type for the property when you save it.
 
