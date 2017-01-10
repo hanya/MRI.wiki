@@ -73,9 +73,7 @@ If Methods scope selected and not selected in information edit, IDL reference pa
 {{aHelp|mytools.Mri:btn_ref|hidden|Push to open IDL Reference}}
 
 ;Properties, Methods, Interfaces & Services Line items
-: Information about the current target is shown here.  When you double click a non-object property you can view and possibly set it's value.  When you double click an object property MRI selects that object as it's new target.  If you double click a method you are first asked for any input parameters, and then the method is executed and it's return value is displayed. Also see Shortcut Keys section below.
-
-Font type and size can be changed with Menu | Tools | Configuration.
+: Information about the current target is shown here.  When you double click a non-object property you can view and possibly set it's value.  When you double click an object property MRI selects that object as it's new target.  If you double click a method you are first asked for any input parameters, and then the method is executed and it's return value is displayed. Also see Shortcut Keys section below. Font type and size can be changed with Menu | Tools | Configuration.
 
 {{Bookmark|hid/mytools.Mri:edit_info|Information Edit}}
 
@@ -129,7 +127,7 @@ Writes the current target's information out into a Calc (spreadsheet) or HTML do
 ==== Rename ====
 Edits this MRI window's title bar.
 ==== Diff ====
-Compare two object about property values.  ??This is missing from my menu??
+(This appears to have been moved to Menu | Macros).  Compares property values from two objects.
 
 === Tools ===
 The state of these options are saved. (See [[Configuration]].)
@@ -190,14 +188,14 @@ See about how to get values of the target, Properties subsection. ??
 Sets mode for properties. In "Get" mode, property values are returned from the target and displayed normally.  In "Set" mode you can set any boolean, numerical, or string property values.
 
 === Macros ===
-Shows any MRI macros.
+Browse and run installed MRI macros.
 
 === Window ===
-A Window selector, similar to the Window selector in OpenOffice.org document windows.
+A Window selector.  (Similar to the Window selector in OpenOffice.org document windows.)
 
 === Help ===
 ==== MRI Help ====
 Open this help file.  Tip: install "LibreOffice Help for Offline Use".
 ==== What's This? ====
-Show extended tool tip of the pointed to control.
+Show an extended tool tip by pointing at a location (a control) in the MRI window.
 
