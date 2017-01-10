@@ -47,7 +47,7 @@ If you want to know about Attribute well, see com.sun.star.beans.PropertyAttribu
 
 Sometimes MRI shows special notations in the type, value and information of a property.
 
-In the type information, these notation is used.
+For type
 
 {|
 |''Type''
@@ -57,7 +57,7 @@ In the type information, these notation is used.
 |Sequence of value type
 |}
 
-These notations are shown in the value information.
+For value
 
 {|
 |''Value''
@@ -76,7 +76,7 @@ These notations are shown in the value information.
 |Error raised during to get its value.
 |}
 
-Pseud or other information are there and listed in the table below.
+For Pseud or other information
 
 {|
 |''Information''
@@ -86,13 +86,13 @@ Pseud or other information are there and listed in the table below.
 |Pseud property.
 |-
 | -----
-|Its value could not to get
+|Couldn't get value.
 |-
 |Ignored
 |Listed in the ignored list of properties.
 |-
 |Attr.
-|Attribute of an interface.
+|Interface Attribute(s).
 |}
 
 If a property string has a CR or LF they are replaced by "\r" and "\n". 
