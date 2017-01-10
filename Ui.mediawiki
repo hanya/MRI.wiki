@@ -8,15 +8,15 @@ The MRI window has some controls and the menubar.
 : You can resize the MRI window. And you can use multiple MRI windows at a time. MRI can change initial position and inilial size of MRI window, use Configuration Button for this purpose. See Configuration section in detail.
 ;Menubar
 : You can access to some functions from menu entries. Each entry is described in Menubar section.
-;Scope Listbox
-: Select an item from scope list you want to take a kind of information about the current target.
+;Scope Listbox (Properties, Methods, Interfaces, Services)
+: Select an appropriate tab to choose information about the current target.
 
 {{Bookmark|hid/mytools.Mri:list_category|Scope list box}}
 
 {{aHelp|mytools.Mri:list_category|hidden|Information category}}
 
-;Implementation Name Text Field
-: This control is placed at the bottom part of the window. This edit box shows ImplementationName of the target.
+;Implementation Name
+: The target's Implementation Name is located at the bottom of the window.
 
 {{Bookmark|hid/mytools.Mri:edit_in|Implemenation Name Field}}
 
@@ -30,35 +30,32 @@ The MRI window has some controls and the menubar.
 {{aHelp|mytools.Mri:edit_type|hidden|Type name of the target}}
 
 ;History Listbox
-: History Listbox have a list of targets. Histories are updated when you call properties or methods returns an object. You can change the target using this listbox.
+: History is updated when you call a property, or when a method returns an object. You can also manually change the target using this listbox pull down selector.
 
 {{Bookmark|hid/mytools.Mri:list_hist|History listbox}}
 
 {{aHelp|mytools.Mri:list_hist|hidden|Targets histories}}
 
 ;Go Back Button
-: Show previous target form the history now selected.
+: Step backwards one in history.
 
 {{Bookmark|hid/mytools.Mri:btn_back|Go Back Button}}
 
 {{aHelp|mytools.Mri:btn_back|hidden|Go back to the previous target}}
 
 ;Go Forward Button
-: Show previous target form the history now selected.
+: Step forwards one in history (assuming you stepped back before this).
 
 {{Bookmark|hid/mytools.Mri:btn_forward|Go Forward Button}}
 
 {{aHelp|mytools.Mri:btn_forward|hidden|Go to the next target}}
 
-;Search Text Edit
-: You want to search text inside the information edit.
+;Search Box and Button
+: Located in lower right of window.  Enter text and click the "S" button to search for text in the current information panel.  Searching is started at the current cursor position.
 
 {{Bookmark|hid/mytools.Mri:edit_search|Search field}}
 
 {{aHelp|mytools.Mri:edit_search|hidden|Search text}}
-
-;Search Button
-: Start searching from ending of the cursor position of the information edit.
 
 {{Bookmark|hid/mytools.Mri:btn_search|Search Button}}
 
