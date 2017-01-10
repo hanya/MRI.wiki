@@ -5,4 +5,4 @@ MRI (My Reflection and Introspection) is an UNO object browser which allows a UN
 * As you browse, a code generator automatically generates sample code in the language of your choice.
 * Properties can be set and methods run with arguments.
 * Because it's implemented as a service it can run from any language.
-* All values are displayed in UNO type.
+* All values are displayed in UNO [[TypeMappings]].
