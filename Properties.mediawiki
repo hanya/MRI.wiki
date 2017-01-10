@@ -3,50 +3,53 @@ You can see properties' information of UNO objects.
 
 When you select Properties scope, information of the current target object is shown.
 
-== Looking at Property Information ==
-
-Properties are listed every line in the information edit.
+== Property Information ==
 
 {|
 |Name
-|Type
+|Value Type
 |Value
 |Info.
 |Attr.
+|Handle
 |-
 |CharFontName
 |string
 |Times New Roman
 |Maybevoid
 | 
+|
 |-
 |AvailableServiceNames
 |[]string
 | -SEQUENCE-
 |Pseud
 |ReadOnly
+|
 |}
 
-In the case of CharFontName property, type of its value is "string", value is "Times New Roman", no Info., property value is "Maybevoid".
+For the property CharFontName: value type is "string", value is "Times New Roman", Info is "Maybevoid".
 
-Next AvailableServiceNames property has "[]string" type value means a sequence of string type value. Its value is shown like "-SEQUENCE-" means -type- value can not be converted to string. Its Info. column shows "Pseud" describing this property is a pseud property (see below about pseud property).
+For AvailableServiceNames: value type of "[]string" means a sequence of strings (set and get with an array), value is "-SEQUENCE-" which means -type- value can not be converted to string, Info. is "Pseud" (see below).
 
-== Pseud Property ==
+== Pseud Properties ==
 
-Pseud property is very depends on the implementation of the binding of the language which you use to write a macro.
+Unlike a normal property a Pseud property is mapped by introspection.  They are created from a methods having "get", "set" and/or "is" prefixes.
 
-There are two types of properties. One is normal property. And another is mapped by the introspection and these properties are called "pseud property". 
-For example getArgs method is maped to Args property and it is pseud property. Pseud properties do not have their entries in com.sun.star.beans.XPropertySet interface, therefore, you can not to get these property values through XPropertySet interface (getPropertyValue and setPropertyValue methods can not use to get these property values).
+For example, the getArgs method is mapped to the Args property and it is a pseud property.  Pseud properties do not have entries in com.sun.star.beans.XPropertySet interface, therefore, you can not to get these property values through the XPropertySet interface, (i.e. getPropertyValue and setPropertyValue methods can not be used to get or set these property values).
 
-If getXXX method and setXXX method is there, XXX pseud-property is readable and writable. If only getXXX method is supported, it it read-only and only setXXX method is supported, it is just write-only.
+If both a getXXX method and a setXXX method exists then the XXX pseud-property is readable and writable. But if only the getXXX method is supported, then the property is read-only, and if only the setXXX method is supported, then it is write-only.
 
-Pseud property is created from method having prefix like get, set and is.
+A Pseud property depends on the language you write your macro in.
 
 MRI uses XPropertySet interface of the target to get its property values, therefore, values of pseud properties are not able to get. However pseud properties are used frequently in codes. Therefore MRI calls the base method of the pseud property when you call a pseud property in the convenient purpose.
 
 If you want to know about Attribute well, see com.sun.star.beans.PropertyAttribute constants group. 
 
-In the case of a property having a string type value, CR and LF are replaced by "\r" and "\n". And long texts are abbreviated.
+== About property values ==
+
+* If a property string has a CR or LF they are replaced by "\r" and "\n". 
+* Long texts are abbreviated.
 
 == Special Notations ==
 
@@ -100,25 +103,25 @@ Pseud or other information are there and listed in the table below.
 |Attribute of an interface.
 |}
 
-== Getting Property Values ==
+== Viewing a Property value ==
 
-Set the mode to "Get" from the Mode menu of the MRI window and double click a line shows a name of a property that you want to get its value. MRI shows values according to the type class of the properties.
+When Menu "Mode" is set to "Get", if you double click a property you see it's value displayed.  MRI shows the value according to the type class of the property.
 
-== Setting Property Values ==
+== Setting a Property Value ==
 
-If mode is set to "Set", you can set a property value having numerical, string, enum or boolean type value.
+When Menu "Mode" is set to "Set", you can set a property value having either numerical, string, enum or a boolean type.
 
-When you double click a line, the property is not read-only and it has numerical, string, enum or boolean value, the dialog box is shown. Input a new value of the property in its edit box. A inputted value is converted to appropriate type value for the property.
+When you double click a writable property and one that is either numerical, string, enum or boolean, then the property setting dialog box appears.  You can then enter a new property value which is converted to an appropriate type for the property when you save it.
 
-Boolean type value is converted in this rule, 0 or false: False, 1 or true: True and others: False (string type notation is compared in its lowercase).
+A boolean type is converted as follows:  1 or true --> True,  0, false and all else --> False.
 
-If the property is pseud property, the method corresponds to the property is called. See Methods Needing Arguments section about calling a method.
+If the property is pseud property, the method corresponding to the property is called. (See Methods Needing Arguments section about calling a method.)
 
-When you set a property value, MRI reloads the information of the property and tries to keep the carret position and scrolled value of the information edit.
+When you set a property value, MRI reloads the property information and tries to keep the carret position and scrolled value of the information edit.
 
 == Modifier Keys ==
 
-You can get or set property values by double clicking on the information edit. You can use Ctrl and Alt keys as modifire key.
+You can also get or set property values by double clicking on the information edit.  Use Ctrl and Alt keys as modifiers:
 
 {|
 |''Key''
