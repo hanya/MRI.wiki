@@ -61,7 +61,7 @@ These shortcut keys can be used in the information edit.
 |name short cut
 |}
 
-A few shortcut keys do not work depends on your window environment.
+A few shortcut keys may not work depending on your environment.
 
 If MRI is in the grid mode, the context menu of the grid control provides few functions.
 
