@@ -4,8 +4,8 @@ First under Tools - Code make sure that the Code item is check marked.  This wil
 
 Next open the code text field (window) by either pressing Ctrl-H or double right clicking  
 at the right bottom corner of the information text field.
-The code text field (window) appears below the Properties | Methods | Interfaces | Services window and 
-can be resized by dragging the border.
+
+The code text field (window) appears below the main information window (with Properties | Methods | Interfaces | Services) and can be resized by dragging the border.
 
 == Pseud Property ==
 
