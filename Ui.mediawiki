@@ -25,7 +25,7 @@ MRI's User Interface (UI) window has a number of controls.
 {{aHelp|mytools.Mri:edit_in|hidden|Implementation name of the current target}}
 
 ;Object Type Name Text Field
-: Object type indicates the type of the target. This value is taken from com.sun.star.reflection.CoreReflection service.
+: Object type indicates the type of the target. This value is taken from com.sun.star.reflection.CoreReflection service.  ??where is this, what is this??
 
 {{Bookmark|hid/mytools.Mri:edit_type|Object type field}}
 
