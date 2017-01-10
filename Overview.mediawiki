@@ -1,8 +1,8 @@
 
-MRI (My Reflection and Introspection) is an UNO object browser. Properties, Methods, Interfaces and Services information are shown about a passed target of an UNO object. All value types are shown in UNO type. 
+MRI (My Reflection and Introspection) is an UNO object browser which allows a UNO object's properties, methods, interfaces and services to be easily examined.  
 
-* Properties can be get and set.
-* You can call method directly with its arguments which can be described in string type.
-* You can open the related page of the IDL Reference manual according to the information.
-* MRI is implemented as a service in order to run from any languages, written in Python. 
-* The code generator of the MRI generates code including interface queries. 
+* For any item you can quickly open a reference manual page.
+* As you browse, a code generator automatically generates sample code in the language of your choice.
+* Properties can be set and methods run with arguments.
+* Because it's implemented as a service it can run from any language.
+* All values are displayed in UNO type.
