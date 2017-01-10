@@ -18,7 +18,7 @@ MRI's User Interface (UI) window has a number of controls.
 {{aHelp|mytools.Mri:list_category|hidden|Information category}}
 
 ;Implementation
-: The target's implementation is located at the bottom of this window.
+: The target's implementation is located in a box at the bottom of this window.
 
 {{Bookmark|hid/mytools.Mri:edit_in|Implemenation Name Field}}
 
