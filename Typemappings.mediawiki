@@ -35,7 +35,7 @@
 |sal_Int16
 |Signed 16-bit integer type (ranging from －32768 to 32767, inclusive).
 |-
-|unshigned short
+|unsigned short
 |internal type
 |long
 |short
@@ -63,7 +63,7 @@
 |sal_Int64
 |Signed 64-bit integer type (ranging from －9223372036854775808 to 9223372036854775807, inclusive).
 |-
-|unsined hyper
+|unsigned hyper
 |internal type
 |long
 |long
