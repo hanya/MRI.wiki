@@ -1,9 +1,6 @@
+== Viewing Properties ==
 
-You can see properties' information of UNO objects.
-
-When you select Properties scope, information of the current target object is shown.
-
-== Property Information ==
+When you select the Properties tab, the properties for the current UNO object are displayed.
 
 {|
 |Name
@@ -34,7 +31,7 @@ For AvailableServiceNames: value type of "[]string" means a sequence of strings 
 
 == Pseud Properties ==
 
-Unlike a normal property a Pseud property is mapped by introspection.  They are created from a methods having "get", "set" and/or "is" prefixes.
+Unlike a normal property a Pseud property is mapped by introspection.  A Pseud property is created from a method having a "get", "set" and/or an "is" prefix.
 
 For example, the getArgs method is mapped to the Args property and it is a pseud property.  Pseud properties do not have entries in com.sun.star.beans.XPropertySet interface, therefore, you can not to get these property values through the XPropertySet interface, (i.e. getPropertyValue and setPropertyValue methods can not be used to get or set these property values).
 
@@ -46,12 +43,7 @@ MRI uses XPropertySet interface of the target to get its property values, theref
 
 If you want to know about Attribute well, see com.sun.star.beans.PropertyAttribute constants group. 
 
-== About property values ==
-
-* If a property string has a CR or LF they are replaced by "\r" and "\n". 
-* Long texts are abbreviated.
-
-== Special Notations ==
+== Notation Legends ==
 
 Sometimes MRI shows special notations in the type, value and information of a property.
 
@@ -103,13 +95,17 @@ Pseud or other information are there and listed in the table below.
 |Attribute of an interface.
 |}
 
+If a property string has a CR or LF they are replaced by "\r" and "\n". 
+
+Long texts are abbreviated.
+
 == Viewing a Property value ==
 
-When Menu "Mode" is set to "Get", if you double click a property you see it's value displayed.  MRI shows the value according to the type class of the property.
+When Menu "Mode" is "Get", if you double click a property you see it's value displayed.  MRI shows the value according to the properties' type class.
 
 == Setting a Property Value ==
 
-When Menu "Mode" is set to "Set", you can set a property value having either numerical, string, enum or a boolean type.
+When Menu "Mode" is "Set", you can set a property value having either a numerical, string, enum or boolean type.
 
 When you double click a writable property and one that is either numerical, string, enum or boolean, then the property setting dialog box appears.  You can then enter a new property value which is converted to an appropriate type for the property when you save it.
 
