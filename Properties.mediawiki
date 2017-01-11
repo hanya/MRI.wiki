@@ -43,7 +43,7 @@ A Pseud property depends on the language you write your macro in.
 
 MRI uses XPropertySet interface of the target to get its property values, therefore, values of pseud properties are not able to get. However pseud properties are used frequently in codes. Therefore MRI calls the base method of the pseud property when you call a pseud property in the convenient purpose.
 
-If you want to know about Attribute well, see com.sun.star.beans.PropertyAttribute constants group. 
+If you want to know more about Attributes, see com.sun.star.beans.PropertyAttribute constants group. (http://api.libreoffice.org/docs/idl/ref/namespacecom_1_1sun_1_1star_1_1beans_1_1PropertyAttribute.html)
 
 == Notation Legends ==
 
