@@ -31,7 +31,7 @@ For AvailableServiceNames: value type of "[]string" means a sequence of strings 
 
 == Pseud Properties ==
 
-If the selected language supports the pseud-property, then the code is generated with a pseud-property call. 
+Pseud means: false or artificial.  If the selected language supports the pseud-property, then the code is generated with a pseud-property call. 
 
 Unlike a normal property a Pseud property is mapped by introspection.  A Pseud property is created from a method having a "get", "set" and/or an "is" prefix.
 
