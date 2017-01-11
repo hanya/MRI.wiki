@@ -31,6 +31,8 @@ You can invoke a method by double clicking the line that it is indicated. But so
 
 You want to open IDL Reference written about a method you want to see, click the line (don't have to select hole line only, carret position is used to get which method is selected) and push "Ref." button.
 
+Arguments, e.g. "( [in] ...)", are in UNOIDL notation (see https://www.openoffice.org/udk/common/man/idl.html).
+
 == Calling Special Methods ==
 
 There are a few important interfaces and their methods are sometimes needed to get something. In the most case, the interface is the one from the container module.
