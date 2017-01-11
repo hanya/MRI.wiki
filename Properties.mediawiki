@@ -31,6 +31,8 @@ For AvailableServiceNames: value type of "[]string" means a sequence of strings 
 
 == Pseud Properties ==
 
+If the selected language supports the pseud-property, then the code is generated with a pseud-property call. 
+
 Unlike a normal property a Pseud property is mapped by introspection.  A Pseud property is created from a method having a "get", "set" and/or an "is" prefix.
 
 For example, the getArgs method is mapped to the Args property and it is a pseud property.  Pseud properties do not have entries in com.sun.star.beans.XPropertySet interface, therefore, you can not to get these property values through the XPropertySet interface, (i.e. getPropertyValue and setPropertyValue methods can not be used to get or set these property values).
