@@ -1,12 +1,9 @@
 = Configuration =
-{{Bookmark|hid/mytools.Mri:ConfigurationPage|MRI Configuration}}
 
 Choose the Configuration... entry of the Tools menu. When you select it, 
 the configuration dialog is opened. Change settings and 
 push OK button to save settings and to enable new settings. 
 If you push cancel button, MRI does nothing.
-
-{{HowToGet|Menu - Tools - Configuration...}}
 
 == SDK Directory ==
 
