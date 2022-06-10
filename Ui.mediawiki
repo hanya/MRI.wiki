@@ -15,107 +15,47 @@ MRI's User Interface (UI) window has a number of controls.
 ;Object Type text box
 : This indicates the type of the target object. (This value is taken from com.sun.star.reflection.CoreReflection service.)
 
-{{Bookmark|hid/mytools.Mri:edit_type|Object type field}}
-
-{{aHelp|mytools.Mri:edit_type|hidden|Type name of the target}}
-
 ;IDL Ref. button
 : Get context sensitive line item information for the selected Property, Method, Interface or Service.  Opens the IDL (Interface Definition Language) Reference manual web page. The Default shortcut key is ^R (Ctrl-R) and you will probably use this a lot as you are learning UNO. First select a line by clicking once on it to position the cursor on that line, then hit ^R to get your browser to display the selected manual page. Note that the web page returned is for the line item itself, not the line's item's contents. For example, first try getting the manual page for a simple type property, like a long or an integer. If the line item is a Pseud Property, the manual reference will be for the underlying set or get method used to simulate this Property. If a Property or Method begins a dot ("."), MRI assumes the prefix is "com.sun.star". (See Menu - Tools - Configuration to adjust where the root web page for the document tree is located.)  
-
-{{Bookmark|hid/mytools.Mri:btn_ref|Open IDL Reference Button}}
-
-{{aHelp|mytools.Mri:btn_ref|hidden|Push to open IDL Reference}}
 
 ;History listbox and button
 : The History List is updated when you call a property and when a method returns an object. You can also manually change the target within the history list using the history listbox (pull down selector).  If you click the "-" button you get the history tree window.
 
-{{Bookmark|hid/mytools.Mri:list_hist|History listbox}}
-
-{{aHelp|mytools.Mri:list_hist|hidden|Targets histories}}
-
 ;History Go Back button
 : Undo one history step, i.e. go backward in time.
-
-{{Bookmark|hid/mytools.Mri:btn_back|Go Back Button}}
-
-{{aHelp|mytools.Mri:btn_back|hidden|Go back to the previous target}}
 
 ;History Go Forward button
 : Redo one history step, i.e. go forward in time (assuming you stepped back before this).
 
-{{Bookmark|hid/mytools.Mri:btn_forward|Go Forward Button}}
-
-{{aHelp|mytools.Mri:btn_forward|hidden|Go to the next target}}
-
 ;"index" button
 : This button provides a shortcut to call the getByIndex method, but only if the current target supports the com.sun.star.container.XIndexAccess interface.
-
-{{Bookmark|hid/mytools.Mri:btn_index|Index Button}}
-
-{{aHelp|mytools.Mri:btn_index|hidden|Shortcut to getByIndex method.}}
 
 ;"name" button
 : This button provides a shortcut to call the getByName method, but only if the current target supports the com.sun.star.container.XNameAccess interface.
 
-{{Bookmark|hid/mytools.Mri:btn_name|Name Button}}
-
-{{aHelp|mytools.Mri:btn_name|hidden|Shortcut to getByName method.}}
-
 ;Information Category Selector: Properties | Methods | Interfaces | Services
 : Select the desired information category.  (Note: if Tools - Configuration - Use Tab is checked, use a Tab above the main line items to select a category, otherwise use the selection box to the upper left.)
-
-{{Bookmark|hid/mytools.Mri:list_category|Scope list box}}
-
-{{aHelp|mytools.Mri:list_category|hidden|Information category}}
 
 ;Line-item Information of the Target (Name, value/type, etc.)
 : This is the main body of the MRI window.  When you double click an object property MRI selects that object as it's new target.  When you double click a non-object property you can view and possibly set it's value (See Menu - Mode).  If you double click a method you will be asked for any input parameters, and the method is executed with the, and then it's return value is displayed. Font type and size can be changed with Menu - Tools - Configuration. Also see Shortcut Keys section below.
 
-{{Bookmark|hid/mytools.Mri:edit_info|Information Edit}}
-
-{{aHelp|mytools.Mri:edit_info|hidden|Information of the target}}
-
 ;Code-Edit sub-Window
 : This sub-window is closed by default.  Context dependent sample code in the language of your choice can be generated in this sub-window. See Code-Edit window splitter below, and Menu - Tools - Code.
-
-{{Bookmark|hid/mytools.Mri:edit_code|Code Edit}}
-
-{{aHelp|mytools.Mri:edit_code|hidden|Shows piece of code}}
 
 ;Information label
 : MRI shows information here.  ??Where is this, and what is this
 
-{{Bookmark|hid/mytools.Mri:label_status|Information Label}}
-
-{{aHelp|mytools.Mri:label_status|hidden|Status}}
-
 ;Target Implementation
 : The target's implementation is located in a box at the bottom of this window.
 
-{{Bookmark|hid/mytools.Mri:edit_in|Implemenation Name Field}}
-
-{{aHelp|mytools.Mri:edit_in|hidden|Implementation name of the current target}}
-
 ;Search text box and "S" Start search button
 : Allows searching the currently selected information panel. In the lower right corner of the MRI window enter your search text in the box and then click the "S" button to begin your search.  Searching begins at the current cursor position in the information panel.
-
-{{Bookmark|hid/mytools.Mri:edit_search|Search field}}
-
-{{aHelp|mytools.Mri:edit_search|hidden|Search text}}
-
-{{Bookmark|hid/mytools.Mri:btn_search|Search Button}}
-
-{{aHelp|mytools.Mri:btn_search|hidden|Start to search}}
 
 ;Code-Edit (Code Generator/Editor) window splitter
 : Note, this sub-window is closed by default. To show or hide the code-edit sub-window either: 
 * double-right-click in the lower right corner of the MRI window in the small square box, 
 * hit Ctrl-H when the cursor is on any Properties, Methods, Interfaces or Services line item, or
 * starting at the bottom of the MRI window you can move up a little, then use the mouse to drag the window up and open.
-
-{{Bookmark|hid/mytools.Mri:splitter|Splitter}}
-
-{{aHelp|mytools.Mri:splitter|hidden|Splitter for code edit}}
 
 
 
