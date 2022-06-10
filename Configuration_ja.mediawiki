@@ -1,10 +1,8 @@
 
-{{Bookmark|hid/mytools.Mri:ConfigurationPage|MRI Configuration}}
 
 Tools メニューの Configuration を選択してください、設定用のダイアログが開きます。
 設定を変更したら、変更を保存するために OK ボタンをクリックしてください。キャンセルボタンをクリックすると変更は反映されません。
 
-{{HowToGet|Menu - Tools - Configuration...}}
 
 == SDK ディレクトリ ==
 
