@@ -84,7 +84,6 @@ MRI ウィンドウの情報エディットをダブルクリックするとき�
 |}
 
 
-{{Bookmark|hid/mytools.Mri:ShortcutKeys|MRI ショートカットキー}}
 
 == ショートカットキーのカスタマイズ ==
 
