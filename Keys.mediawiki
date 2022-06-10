@@ -85,8 +85,6 @@ the following keys can be used:
 |}
 
 
-{{Bookmark|hid/mytools.Mri:ShortcutKeys|MRI Shortcut Keys}}
-
 == Customize Shortcut Keys ==
 
 Now shotcut keys of MRI can be changed through Tools - Configuration... dialog. Push Shortcut Keys button on the Configuration dialog to open Shortcut Keys dialog which allows to modify shortcut keys.
