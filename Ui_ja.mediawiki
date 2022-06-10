@@ -10,108 +10,63 @@ MRI のウィンドウには多数のコントロールが配置されていま�
 ;Scope Listbox
 : ターゲットオブジェクトの参照したい情報を選択します。MRI では情報の種類をスコープと呼ぶことにします。
 
-{{Bookmark|hid/mytools.Mri:list_category|Scope list box}}
-
-{{aHelp|mytools.Mri:list_category|hidden|Information category}}
 
 ;Implementation Name Text Field
 : オブジェクトの実装名です。
 
-{{Bookmark|hid/mytools.Mri:edit_in|Implemenation Name Field}}
-
-{{aHelp|mytools.Mri:edit_in|hidden|Implementation name of the current target}}
 
 ;Object Type Name Text Field
 : ターゲットのタイプです。com.sun.star.reflection.CoreReflection サービスから取得しています。
 
-{{Bookmark|hid/mytools.Mri:edit_type|Object type field}}
-
-{{aHelp|mytools.Mri:edit_type|hidden|Type name of the target}}
 
 ;History Listbox
 : ターゲットの履歴です。以前のターゲットに戻ることができます。
 
-{{Bookmark|hid/mytools.Mri:list_hist|History listbox}}
-
-{{aHelp|mytools.Mri:list_hist|hidden|Targets histories}}
 
 ;Go Back Button
 : 一つ前の履歴に戻ります。
 
-{{Bookmark|hid/mytools.Mri:btn_back|Go Back Button}}
-
-{{aHelp|mytools.Mri:btn_back|hidden|Go back to the previous target}}
 
 ;Go Forward Button
 : 履歴を一つ次に進めます。
 
-{{Bookmark|hid/mytools.Mri:btn_forward|Go Forward Button}}
-
-{{aHelp|mytools.Mri:btn_forward|hidden|Go to the next target}}
 
 ;Search Text Edit
 : 検索したい文字列を入力します。
 
-{{Bookmark|hid/mytools.Mri:edit_search|Search field}}
-
-{{aHelp|mytools.Mri:edit_search|hidden|Search text}}
 
 ;Search Button
 : カーソル位置から検索を実行します。
 
-{{Bookmark|hid/mytools.Mri:btn_search|Search Button}}
-
-{{aHelp|mytools.Mri:btn_search|hidden|Start to search}}
 
 ;Open IDL Reference Button
 : IDL リファレンスのページを開きます。このボタンの動作は選択中のスコープに依存します。このボタンを利用するには、設定項目で IDL リファレンスおよびブラウザ設定を行う必要があります。Properties または Methods スコープのとき、選択範囲が "." で始まっているときには "com.sun.star" を補った文字列を IDL リファレンスのターゲットページとみなします。また、Methods スコープでは選択文字列が空のとき、カーソルの位置のメソッドを定義しているインターフェースのページを開きます。Interfaces または Services スコープの時には、カーソルのある行のページを開きます。
 
-{{Bookmark|hid/mytools.Mri:btn_ref|Open IDL Reference Button}}
-
-{{aHelp|mytools.Mri:btn_ref|hidden|Push to open IDL Reference}}
 
 ;Information Edit
 : 情報が表示されます。表示行をダブルクリックすることでプロパティ値の取得、設定またはメソッドの呼び出しが行えます。
 このコントロールのフォントおよび文字サイズは設定で変更できます。また、ショートカットキーが利用できます。
 
-{{Bookmark|hid/mytools.Mri:edit_info|Information Edit}}
-
-{{aHelp|mytools.Mri:edit_info|hidden|Information of the target}}
 
 ;Information Label
 : 情報を表示します。
 
-{{Bookmark|hid/mytools.Mri:label_status|Information Label}}
-
-{{aHelp|mytools.Mri:label_status|hidden|Status}}
 
 ;Code Edit
 : コードが表示されます
 
-{{Bookmark|hid/mytools.Mri:edit_code|Code Edit}}
-
-{{aHelp|mytools.Mri:edit_code|hidden|Shows piece of code}}
 
 ;Splitter
 : ダブルクリックするとコードの表示と非表示を切り替えます。
 
-{{Bookmark|hid/mytools.Mri:splitter|Splitter}}
-
-{{aHelp|mytools.Mri:splitter|hidden|Splitter for code edit}}
 
 ;index button
 : getByIndex メソッドへのショートカットです。com.sun.star.container.XIndexAccess インターフェースをサポートしているオブジェクトでのみ利用できます。
 
-{{Bookmark|hid/mytools.Mri:btn_index|Index Button}}
-
-{{aHelp|mytools.Mri:btn_index|hidden|Shortcut to getByIndex method.}}
 
 ;name button
 : getByName メソッドへのショートカットです。 com.sun.star.container.XNameAccess インターフェースをサポートしているオブジェクトでのみ利用できます。
 
-{{Bookmark|hid/mytools.Mri:btn_name|Name Button}}
-
-{{aHelp|mytools.Mri:btn_name|hidden|Shortcut to getByName method.}}
 
 == メニューバー ==
 
